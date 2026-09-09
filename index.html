@@ -26,9 +26,9 @@
 
         body {
             background-image: url('me.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: var(--off-white);
             font-family: var(--font-body);
             font-size: 1.1rem;
@@ -83,7 +83,7 @@
         .hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 400; color: var(--gold); }
         .hero p { margin-top: 1rem; font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
-        /* --- BUBBLES NAVIGATION (UPDATED FOR PERFECT CENTERING) --- */
+        /* --- BUBBLES NAVIGATION --- */
         .bubbles-section { padding: 3rem 2rem 5rem; max-width: 1000px; margin: 0 auto; }
         
         .bubbles-grid { 
@@ -95,21 +95,19 @@
         }
         @media (max-width: 768px) { .bubbles-grid { gap: 1.5rem; } }
 
-   .bubble {
+        .bubble {
             width: 220px; 
             aspect-ratio: 1 / 1; 
             border-radius: 50%;
             display: flex; 
             align-items: center; 
-            justify-content: center;
+            justify-content: center; 
             text-align: center; 
             cursor: pointer; 
             transition: all 0.4s ease; 
             position: relative; 
             overflow: hidden; 
             border: 1px solid var(--gold);
-            
-            /* Forces full image visibility and sets a clean base background */
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -120,7 +118,6 @@
             .bubble { width: 140px; }
         }
 
-        /* Dark tint overlay container to make white text pop */
         .bubble span { 
             position: absolute;
             top: 0;
@@ -143,7 +140,6 @@
             .bubble span { font-size: 1.3rem; }
         }
 
-        /* Interactive smooth hover styling updates */
         .bubble:hover {
             transform: translateY(-5px);
         }
@@ -153,7 +149,6 @@
             color: var(--gold); 
         }
 
-        /* Full width button behavior for customs box */
         .customs-box { 
             width: 100%; 
             max-width: 720px; 
@@ -194,6 +189,8 @@
             position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100vh;
             padding: 2rem; display: flex; flex-direction: column; transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
             box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+            background-color: var(--dark-maroon);
+            z-index: 200;
         }
         .cart-drawer.open { right: 0; }
         .cart-drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(197, 160, 89, 0.2); padding-bottom: 1rem; margin-bottom: 1.5rem; }
@@ -249,13 +246,13 @@
 
         <section class="bubbles-section">
             <div class="bubbles-grid">
-      <div class="bubble" onclick="openCategory('Necklaces')" style="background-image: url('./Necklace.jpeg');"><span>Necklaces</span></div>
-      <div class="bubble" onclick="openCategory('Rings')" style="background-image: url('./Ring.jpeg');"><span>Rings</span></div>
-      <div class="bubble" onclick="openCategory('Earrings')" style="background-image: url('./Earring.jpeg');"><span>Earrings</span></div>
-      <div class="bubble" onclick="openCategory('Phone Charms')" style="background-image: url('./Charms.jpeg');"><span>Phone Charms</span></div>
-      <div class="bubble" onclick="openCategory('Hair Sticks')" style="background-image: url('./Hairstick.jpeg');"><span>Hair Sticks</span></div>
-      <div class="bubble" onclick="openCategory('Bookmarks')" style="background-image: url('./Bookmark.jpeg');"><span>Bookmarks</span></div>
-      <div class="bubble" onclick="openCategory('Bracelets')" style="background-image: url('./Bracelet.jpeg');"><span>Bracelets</span></div>
+                <div class="bubble" onclick="openCategory('Necklaces')" style="background-image: url('./Necklace.jpeg');"><span>Necklaces</span></div>
+                <div class="bubble" onclick="openCategory('Rings')" style="background-image: url('./Ring.jpeg');"><span>Rings</span></div>
+                <div class="bubble" onclick="openCategory('Earrings')" style="background-image: url('./Earring.jpeg');"><span>Earrings</span></div>
+                <div class="bubble" onclick="openCategory('Phone Charms')" style="background-image: url('./Charms.jpeg');"><span>Phone Charms</span></div>
+                <div class="bubble" onclick="openCategory('Hair Sticks')" style="background-image: url('./Hairstick.jpeg');"><span>Hair Sticks</span></div>
+                <div class="bubble" onclick="openCategory('Bookmarks')" style="background-image: url('./Bookmark.jpeg');"><span>Bookmarks</span></div>
+                <div class="bubble" onclick="openCategory('Bracelets')" style="background-image: url('./Bracelet.jpeg');"><span>Bracelets</span></div>
                 <div class="bubble customs-box" onclick="openCustoms()">
                     <span style="color: var(--gold);">Customs Order Box</span>
                 </div>
@@ -269,154 +266,9 @@
             <button class="back-btn" onclick="goHome()">← Back to Categories</button>
             <h2 class="page-title" id="dynamic-category-title">Category</h2>
         </div>
-        <div class="product-grid">
-            <!-- ADDING A NEW ITEM BELOW -->
-<!-- NECKLACE 1 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Chimmalis pendant.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Chimmalis Pendant</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Chimmalis Pendant', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Chimmalis Pendant', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 2 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Orlaith.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Orlaith</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Orlaith', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Orlaith', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 3 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Trixy (custom).jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Trixy (Custom)</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Trixy (Custom)', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Trixy (Custom)', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 4 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Flexa.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Flexa</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Flexa', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Flexa', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 5 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Acantha (NEW LAUNCH).jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Acantha (New Launch)</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Acantha (New Launch)', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Acantha (New Launch)', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 6 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Carmine blood necklace.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Carmine Blood Necklace</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Carmine Blood Necklace', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Carmine Blood Necklace', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 7 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="B&W coquette.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">B&W Coquette</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('B&W Coquette', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('B&W Coquette', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 8 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Blue azura necklace.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Blue Azura Necklace</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Blue Azura Necklace', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Blue Azura Necklace', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 9 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Jumana (custom).jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Jumana (Custom)</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Jumana (Custom)', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Jumana (Custom)', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 10 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Livia.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Livia</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Livia', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Livia', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NECKLACE 11 -->
-            <div class="product-card necklace-item">
-                <div class="product-img"><img src="Nilou.jpeg" alt="Jewelry"></div>
-                <div class="product-info">
-                    <h3 class="product-name">Nilou</h3>
-                    <div class="product-price">₹1,200</div>
-                    <div class="action-frame">
-                        <button class="btn btn-gold" onclick="triggerBuyNow('Nilou', 1200)">Buy Now</button>
-                        <button class="btn btn-outline" onclick="addToCart('Nilou', 1200)">Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-<!-- END OF NEW ITEM -->
-            
         
-        </div>
+        <!-- All products render dynamically inside here -->
+        <div class="product-grid" id="productGridContainer"></div>
     </div>
 
     <!-- SECURE ORDER ADDRESS ENTRY -->
@@ -457,16 +309,95 @@
     <footer>© 2026 ravynco.in | All Rights Reserved</footer>
 
     <script>
+        // MASTER INVENTORY CATALOG
+        const catalog = [
+            // --- ALL YOUR ORIGINAL NECKLACES (UNCHANGED) ---
+            { category: "Necklaces", name: "Chimmalis Pendant", price: 1200, img: "Chimmalis pendant.jpeg" },
+            { category: "Necklaces", name: "Orlaith", price: 1200, img: "Orlaith.jpeg" },
+            { category: "Necklaces", name: "Trixy (Custom)", price: 1200, img: "Trixy (custom).jpeg" },
+            { category: "Necklaces", name: "Flexa", price: 1200, img: "Flexa.jpeg" },
+            { category: "Necklaces", name: "Acantha (New Launch)", price: 1200, img: "Acantha (NEW LAUNCH).jpeg" },
+            { category: "Necklaces", name: "Carmine Blood Necklace", price: 1200, img: "Carmine blood necklace.jpeg" },
+            { category: "Necklaces", name: "B&W Coquette", price: 1200, img: "B&W coquette.jpeg" },
+            { category: "Necklaces", name: "Blue Azura Necklace", price: 1200, img: "Blue azura necklace.jpeg" },
+            { category: "Necklaces", name: "Jumana (Custom)", price: 1200, img: "Jumana (custom).jpeg" },
+            { category: "Necklaces", name: "Livia", price: 1200, img: "Livia.jpeg" },
+            { category: "Necklaces", name: "Nilou", price: 1200, img: "Nilou.jpeg" },
+
+            // --- EARRINGS ---
+            { category: "Earrings", name: "Astral Drop Earrings", price: 850, img: "Earring 1.jpeg" },
+            { category: "Earrings", name: "Midnight Pearl Studs", price: 750, img: "Earring 2.jpeg" },
+            { category: "Earrings", name: "Tempest Wire Dangles", price: 950, img: "Earring 3.jpeg" },
+
+            // --- BOOKMARKS ---
+            { category: "Bookmarks", name: "Quiet Storm Bookmark", price: 450, img: "Bookmark 1.jpeg" },
+            { category: "Bookmarks", name: "Celestial Chain Bookmark", price: 500, img: "Bookmark 2.jpeg" },
+            { category: "Bookmarks", name: "Vintage Filigree Bookmark", price: 450, img: "Bookmark 3.jpeg" },
+
+            // --- BRACELETS ---
+            { category: "Bracelets", name: "Woven Starlight Cuff", price: 1100, img: "Bracelet 1.jpeg" },
+            { category: "Bracelets", name: "Solitary Link Bracelet", price: 950, img: "Bracelet 2.jpeg" },
+            { category: "Bracelets", name: "Obsidian Charm Bracelet", price: 1200, img: "Bracelet 3.jpeg" }
+        ];
+
         let cartArray = [];
-        const views = [document.getElementById('home-view'), document.getElementById('category-view'), document.getElementById('checkout-view'), document.getElementById('qr-view'), document.getElementById('customs-view')];
+        const views = [
+            document.getElementById('home-view'),
+            document.getElementById('category-view'),
+            document.getElementById('checkout-view'),
+            document.getElementById('qr-view'),
+            document.getElementById('customs-view')
+        ];
         const drawer = document.getElementById('cartDrawer');
 
-        function hideAll() { views.forEach(v => v.style.display = 'none'); toggleCart(false); window.scrollTo(0, 0); }
-        function goHome() { hideAll(); views[0].style.display = 'block'; }
-        function openCategory(cat) { hideAll(); views[1].style.display = 'block'; document.getElementById('dynamic-category-title').innerText = cat; }
+        function hideAll() { 
+            views.forEach(v => v.style.display = 'none'); 
+            toggleCart(false); 
+            window.scrollTo(0, 0); 
+        }
+
+        function goHome() { 
+            hideAll(); 
+            views[0].style.display = 'block'; 
+        }
+
+        function openCategory(cat) { 
+            hideAll(); 
+            views[1].style.display = 'block'; 
+            document.getElementById('dynamic-category-title').innerText = cat; 
+            renderCategoryProducts(cat);
+        }
+
         function openCustoms() { hideAll(); views[4].style.display = 'block'; }
         function goToPayment() { hideAll(); views[3].style.display = 'block'; }
-        function toggleCart(openState) { if (openState) drawer.classList.add('open'); else drawer.classList.remove('open'); }
+        function toggleCart(openState) { 
+            if (openState) drawer.classList.add('open'); 
+            else drawer.classList.remove('open'); 
+        }
+
+        function renderCategoryProducts(categoryName) {
+            const container = document.getElementById('productGridContainer');
+            const items = catalog.filter(item => item.category.toLowerCase() === categoryName.toLowerCase());
+
+            if (items.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--gold); padding: 3rem 0;">No items found in this section yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="product-card">
+                    <div class="product-img"><img src="${item.img}" alt="${item.name}"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">${item.name}</h3>
+                        <div class="product-price">₹${item.price.toLocaleString('en-IN')}</div>
+                        <div class="action-frame">
+                            <button class="btn btn-gold" onclick="triggerBuyNow('${item.name.replace(/'/g, "\\'")}', ${item.price})">Buy Now</button>
+                            <button class="btn btn-outline" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
         function addToCart(name, price) {
             cartArray.push({ name: name, price: price });
@@ -475,7 +406,7 @@
         }
 
         function triggerBuyNow(name, price) {
-            document.getElementById('checkout-items-summary').innerText = `Buying: ${name} (₹${price})`;
+            document.getElementById('checkout-items-summary').innerText = `Buying: ${name} (₹${price.toLocaleString('en-IN')})`;
             hideAll();
             views[2].style.display = 'block';
         }
@@ -503,26 +434,30 @@
                         <div class="cart-item">
                             <div>
                                 <h4 style="font-family:var(--font-display);">${item.name}</h4>
-                                <span style="color:var(--gold)">₹${item.price}</span>
+                                <span style="color:var(--gold)">₹${item.price.toLocaleString('en-IN')}</span>
                             </div>
                             <button class="remove-item" onclick="removeCartItem(${index})">Remove</button>
                         </div>
                     `;
                 });
             }
-            totalEl.innerText = "₹" + currentSum;
+            totalEl.innerText = "₹" + currentSum.toLocaleString('en-IN');
         }
 
         function openCartCheckout() {
             if (cartArray.length === 0) { alert("Your cart is empty!"); return; }
             let summaryNames = cartArray.map(i => i.name).join(", ");
             let totalCost = cartArray.reduce((acc, current) => acc + current.price, 0);
-            document.getElementById('checkout-items-summary').innerText = `Cart Selection: ${summaryNames} (Total: ₹${totalCost})`;
+            document.getElementById('checkout-items-summary').innerText = `Cart Selection: ${summaryNames} (Total: ₹${totalCost.toLocaleString('en-IN')})`;
             hideAll();
             views[2].style.display = 'block';
         }
 
-        function clearCartAndFinish() { cartArray = []; updateCartUI(); goHome(); }
+        function clearCartAndFinish() { 
+            cartArray = []; 
+            updateCartUI(); 
+            goHome(); 
+        }
     </script>
 </body>
 </html>
