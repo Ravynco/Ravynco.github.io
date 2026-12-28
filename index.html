@@ -235,7 +235,7 @@
         .btn-outline { background-color: transparent; color: var(--off-white); border: 1px solid var(--gold); }
         .btn-outline:hover { background-color: rgba(197, 160, 89, 0.1); }
 
-        /* --- SINGLE PRODUCT DETAIL VIEW --- */
+        /* --- SINGLE PRODUCT DETAIL VIEW & SWIPE GALLERY --- */
         .detail-back-wrap {
             max-width: 1000px;
             margin: 0 auto 2rem;
@@ -251,19 +251,78 @@
             padding: 2.5rem;
             align-items: center;
         }
+        .detail-gallery-wrap {
+            position: relative;
+            width: 100%;
+        }
         .detail-img-frame {
             width: 100%;
             aspect-ratio: 4/5;
             background: #111;
             border: 1px solid rgba(197, 160, 89, 0.25);
-            overflow: hidden;
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
+        .detail-img-frame::-webkit-scrollbar { display: none; }
         .detail-img-frame img {
+            min-width: 100%;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            scroll-snap-align: start;
+            flex-shrink: 0;
             display: block;
         }
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(16, 2, 2, 0.72);
+            color: var(--gold);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s, color 0.25s;
+            z-index: 3;
+        }
+        .gallery-arrow:hover {
+            background: var(--gold);
+            color: var(--dark-maroon);
+        }
+        .gallery-arrow.prev { left: 12px; }
+        .gallery-arrow.next { right: 12px; }
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+        .gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(197, 160, 89, 0.35);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.25s, transform 0.25s;
+        }
+        .gallery-dot.active {
+            background: var(--gold);
+            transform: scale(1.25);
+        }
+
         .detail-info-panel {
             display: flex;
             flex-direction: column;
@@ -465,7 +524,7 @@
 
     <script>
         // MASTER INVENTORY CATALOG
-        // Optional: add desc: "Your custom description" to any item to show it on its product page.
+        // For products with multiple photos, add images: ["img1.jpeg", "img2.jpeg"]
         const catalog = [
             // --- NECKLACES ---
             { category: "Necklaces", name: "Chimmalis Pendant", price: 1200, img: "Chimmalis pendant.jpeg", desc: "A signature hand-forged piece by ravynco.in, designed to carry quiet poise and dark editorial charm." },
@@ -479,36 +538,38 @@
             { category: "Necklaces", name: "Jumana (Custom)", price: 1200, img: "Jumana (custom).jpeg" },
             { category: "Necklaces", name: "Livia", price: 1200, img: "Livia.jpeg" },
             { category: "Necklaces", name: "Nilou", price: 1200, img: "Nilou.jpeg" },
+            { category: "Necklaces", name: "Crimson Chrome Lover Necklace (Silver)", price: 1200, img: "Crimson chrome lover necklace (Silver) (Openable heart).jpeg", desc: "Silver-toned crimson necklace featuring an openable heart locket." },
 
             // --- EARRINGS ---
-            { category: "Earrings", name: "Astral Drop Earrings", price: 850, img: "Earring 1.jpeg" },
-            { category: "Earrings", name: "Midnight Pearl Studs", price: 750, img: "Earring 2.jpeg" },
-            { category: "Earrings", name: "Tempest Wire Dangles", price: 950, img: "Earring 3.jpeg" },
+            { category: "Earrings", name: "Bloody Spike Earrings", price: 850, img: "Bloody Spike earrings.jpeg" },
+            { category: "Earrings", name: "Celestial Earrings", price: 850, img: "Celestial earrings.jpeg" },
+            { category: "Earrings", name: "Classic Cross Earrings", price: 850, img: "Classic cross earrings.jpeg" },
+            { category: "Earrings", name: "Nithila Earrings", price: 850, img: "Nithila earrings.jpeg" },
+            { category: "Earrings", name: "Sagarika Earrings (Silver)", price: 850, img: "Sagarika eaarrings (Silver).jpeg" },
+            { category: "Earrings", name: "Soraia Earrings", price: 850, img: "Soraia earrings.jpeg" },
 
             // --- RINGS ---
-            { category: "Rings", name: "Ring 1 Name", price: 650, img: "Ring 1.jpeg" },
-            { category: "Rings", name: "Ring 2 Name", price: 700, img: "Ring 2.jpeg" },
-            { category: "Rings", name: "Ring 3 Name", price: 750, img: "Ring 3.jpeg" },
+            { category: "Rings", name: "White Pearl Dangle Ring", price: 650, img: "White pearl dangle ring.jpeg" },
+            { category: "Rings", name: "Wire Wrapped Rose Ring", price: 650, img: "Wire wrapped rose ring.jpeg" },
 
             // --- PHONE CHARMS ---
-            { category: "Phone Charms", name: "Phone Charm 1 Name", price: 350, img: "Charm 1.jpeg" },
-            { category: "Phone Charms", name: "Phone Charm 2 Name", price: 400, img: "Charm 2.jpeg" },
-            { category: "Phone Charms", name: "Phone Charm 3 Name", price: 450, img: "Charm 3.jpeg" },
+            { category: "Phone Charms", name: "Funky Phone Charm", price: 350, img: "Funky phone charm.jpeg" },
+            { category: "Phone Charms", name: "Kuromi Phone Charm", price: 350, img: "Kuromi phone charm.jpeg" },
+            { category: "Phone Charms", name: "Snoopy Phone Charm", price: 350, img: "Snoopy Phone charm.jpeg" },
+            { category: "Phone Charms", name: "Spider Web Phone Charm", price: 350, img: "Spider web phone charm.jpeg" },
 
             // --- BOOKMARKS ---
-            { category: "Bookmarks", name: "Quiet Storm Bookmark", price: 450, img: "Bookmark 1.jpeg" },
-            { category: "Bookmarks", name: "Celestial Chain Bookmark", price: 500, img: "Bookmark 2.jpeg" },
-            { category: "Bookmarks", name: "Vintage Filigree Bookmark", price: 450, img: "Bookmark 3.jpeg" },
+            { category: "Bookmarks", name: "Celestial Bookmark", price: 450, img: "Celestial bookmark.jpeg" },
+            { category: "Bookmarks", name: "Delilah Bookmark", price: 450, img: "Delilah bookmark.jpeg", images: ["Delilah bookmark.jpeg", "Delilah 2 bookmark.jpeg"] },
+            { category: "Bookmarks", name: "Wire Wrapped Rose Bookmark", price: 450, img: "Wire wrapped rose bookmark.jpeg" },
 
             // --- HAIR STICKS ---
-            { category: "Hair Sticks", name: "Hair Stick 1 Name", price: 550, img: "Hairstick 1.jpeg" },
-            { category: "Hair Sticks", name: "Hair Stick 2 Name", price: 600, img: "Hairstick 2.jpeg" },
-            { category: "Hair Sticks", name: "Hair Stick 3 Name", price: 650, img: "Hairstick 3.jpeg" },
+            { category: "Hair Sticks", name: "Dangly Red & Black Hairstick", price: 550, img: "Dangly red and black hairstick.jpeg" },
+            { category: "Hair Sticks", name: "Floral Red & White Chinese Hairstick", price: 550, img: "Floral red and white chinese hairstick.jpeg" },
 
             // --- BRACELETS ---
-            { category: "Bracelets", name: "Woven Starlight Cuff", price: 1100, img: "Bracelet 1.jpeg" },
-            { category: "Bracelets", name: "Solitary Link Bracelet", price: 950, img: "Bracelet 2.jpeg" },
-            { category: "Bracelets", name: "Obsidian Charm Bracelet", price: 1200, img: "Bracelet 3.jpeg" }
+            { category: "Bracelets", name: "Claret Cross Bracelet", price: 950, img: "Claret cross bracelet.jpeg", images: ["Claret cross bracelet.jpeg", "Claret cross bracelet 2.jpeg"] },
+            { category: "Bracelets", name: "Pearl Cherry Bracelet", price: 950, img: "Pearl cherry bracelet.jpeg" }
         ];
 
         let cartArray = [];
@@ -540,6 +601,18 @@
             renderCategoryProducts(cat);
         }
 
+        function scrollGallery(direction) {
+            const slider = document.getElementById('detailGallerySlider');
+            if (!slider) return;
+            slider.scrollBy({ left: direction * slider.clientWidth, behavior: 'smooth' });
+        }
+
+        function goToGallerySlide(index) {
+            const slider = document.getElementById('detailGallerySlider');
+            if (!slider) return;
+            slider.scrollTo({ left: index * slider.clientWidth, behavior: 'smooth' });
+        }
+
         function openProductDetail(catalogIndex) {
             const item = catalog[catalogIndex];
             if (!item) return;
@@ -551,12 +624,29 @@
             backBtn.innerText = `← Back to ${item.category}`;
             backBtn.onclick = () => openCategory(item.category);
 
+            const imgList = item.images && item.images.length > 0 ? item.images : [item.img];
+            const hasMultiple = imgList.length > 1;
             const description = item.desc || `Handcrafted with care by ravynco.in. Each ${item.name} is individually assembled for a distinct, heirloom-inspired finish.`;
             const safeName = item.name.replace(/'/g, "\\'");
 
+            const imagesHTML = imgList.map((src, i) => `<img src="${src}" alt="${item.name} (${i + 1})">`).join('');
+            const arrowsHTML = hasMultiple ? `
+                <button class="gallery-arrow prev" onclick="scrollGallery(-1)" aria-label="Previous image">‹</button>
+                <button class="gallery-arrow next" onclick="scrollGallery(1)" aria-label="Next image">›</button>
+            ` : '';
+            const dotsHTML = hasMultiple ? `
+                <div class="gallery-dots" id="detailGalleryDots">
+                    ${imgList.map((_, i) => `<button class="gallery-dot ${i === 0 ? 'active' : ''}" onclick="goToGallerySlide(${i})" aria-label="Image ${i + 1}"></button>`).join('')}
+                </div>
+            ` : '';
+
             document.getElementById('productDetailContent').innerHTML = `
-                <div class="detail-img-frame">
-                    <img src="${item.img}" alt="${item.name}">
+                <div class="detail-gallery-wrap">
+                    <div class="detail-img-frame" id="detailGallerySlider">
+                        ${imagesHTML}
+                    </div>
+                    ${arrowsHTML}
+                    ${dotsHTML}
                 </div>
                 <div class="detail-info-panel">
                     <div class="detail-category-tag">${item.category}</div>
@@ -575,6 +665,15 @@
                     </div>
                 </div>
             `;
+
+            if (hasMultiple) {
+                const slider = document.getElementById('detailGallerySlider');
+                const dots = document.querySelectorAll('#detailGalleryDots .gallery-dot');
+                slider.addEventListener('scroll', () => {
+                    const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
+                    dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
+                });
+            }
         }
 
         function openCustoms() { hideAll(); views[4].style.display = 'block'; }
