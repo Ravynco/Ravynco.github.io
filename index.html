@@ -25,15 +25,35 @@
         }
 
         body {
-            background-image: url('me.mp4');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+            background-color: var(--dark-maroon);
             color: var(--off-white);
             font-family: var(--font-body);
             font-size: 1.1rem;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- FULL-SCREEN BACKGROUND VIDEO --- */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(16, 2, 2, 0.35);
+            z-index: -1;
+            pointer-events: none;
         }
 
         /* --- STICKY NAV --- */
@@ -230,6 +250,12 @@
     </style>
 </head>
 <body>
+
+    <!-- FULL-SCREEN BACKGROUND VIDEO -->
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="me.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
 
     <!-- TOP STICKY NAVIGATION -->
     <nav>
