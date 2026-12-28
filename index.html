@@ -199,14 +199,27 @@
         /* --- PAGES LAYOUT --- */
         .page-view { display: none; padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; min-height: 70vh; }
         .page-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 3rem; text-align: center; }
-        .back-btn { background: none; border: none; color: var(--gold); font-family: var(--font-body); font-size: 1.1rem; text-transform: uppercase; cursor: pointer; margin-bottom: 1.5rem; }
+        .back-btn { background: none; border: none; color: var(--gold); font-family: var(--font-body); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; margin-bottom: 1.5rem; }
+        .back-btn:hover { color: var(--off-white); }
         .page-title { font-family: var(--font-display); font-size: 3.5rem; color: var(--off-white); font-style: italic; }
 
         /* --- PRODUCTS GRID & ACTIONS --- */
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
-        .product-card { background: var(--dark-maroon); border: 1px solid rgba(197, 160, 89, 0.3); display: flex; flex-direction: column; }
+        .product-card {
+            background: var(--dark-maroon);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
         .product-img { background-color: #111; width: 100%; aspect-ratio: 4/5; overflow: hidden; }
-        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .product-card:hover .product-img img { transform: scale(1.04); }
         .product-info { padding: 1.5rem; text-align: center; }
         .product-name { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.5rem; }
         .product-price { color: var(--gold); font-size: 1.3rem; margin-bottom: 1.2rem; font-weight: 600; }
@@ -221,6 +234,96 @@
         .btn-gold:hover { background-color: var(--off-white); }
         .btn-outline { background-color: transparent; color: var(--off-white); border: 1px solid var(--gold); }
         .btn-outline:hover { background-color: rgba(197, 160, 89, 0.1); }
+
+        /* --- SINGLE PRODUCT DETAIL VIEW --- */
+        .detail-back-wrap {
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+        }
+        .product-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: rgba(16, 2, 2, 0.92);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            padding: 2.5rem;
+            align-items: center;
+        }
+        .detail-img-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: #111;
+            border: 1px solid rgba(197, 160, 89, 0.25);
+            overflow: hidden;
+        }
+        .detail-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .detail-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .detail-category-tag {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.9rem;
+        }
+        .detail-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.15;
+            color: var(--off-white);
+        }
+        .detail-price {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+        .detail-divider {
+            border: none;
+            border-top: 1px solid rgba(197, 160, 89, 0.25);
+            margin: 0.25rem 0;
+        }
+        .detail-description {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: rgba(249, 246, 240, 0.9);
+        }
+        .detail-notes {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 1rem;
+            color: rgba(249, 246, 240, 0.75);
+            margin-bottom: 0.5rem;
+        }
+        .detail-notes li::before {
+            content: "✦ ";
+            color: var(--gold);
+        }
+        .detail-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+                gap: 2rem;
+            }
+        }
 
         /* --- SLIDING CART DRAWER SYSTEM --- */
         .cart-drawer {
@@ -315,6 +418,14 @@
         <div class="product-grid" id="productGridContainer"></div>
     </div>
 
+    <!-- SINGLE PRODUCT DETAIL VIEW -->
+    <div id="product-detail-view" class="page-view">
+        <div class="detail-back-wrap">
+            <button class="back-btn" id="detail-back-btn">← Back</button>
+        </div>
+        <div class="product-detail-container" id="productDetailContent"></div>
+    </div>
+
     <!-- SECURE ORDER ADDRESS ENTRY -->
     <div id="checkout-view" class="page-view">
         <div class="page-header">
@@ -354,10 +465,10 @@
 
     <script>
         // MASTER INVENTORY CATALOG
-        // Replace placeholder names, prices, and img filenames with your exact uploaded files.
+        // Optional: add desc: "Your custom description" to any item to show it on its product page.
         const catalog = [
             // --- NECKLACES ---
-            { category: "Necklaces", name: "Chimmalis Pendant", price: 1200, img: "Chimmalis pendant.jpeg" },
+            { category: "Necklaces", name: "Chimmalis Pendant", price: 1200, img: "Chimmalis pendant.jpeg", desc: "A signature hand-forged piece by ravynco.in, designed to carry quiet poise and dark editorial charm." },
             { category: "Necklaces", name: "Orlaith", price: 1200, img: "Orlaith.jpeg" },
             { category: "Necklaces", name: "Trixy (Custom)", price: 1200, img: "Trixy (custom).jpeg" },
             { category: "Necklaces", name: "Flexa", price: 1200, img: "Flexa.jpeg" },
@@ -406,7 +517,8 @@
             document.getElementById('category-view'),
             document.getElementById('checkout-view'),
             document.getElementById('qr-view'),
-            document.getElementById('customs-view')
+            document.getElementById('customs-view'),
+            document.getElementById('product-detail-view')
         ];
         const drawer = document.getElementById('cartDrawer');
 
@@ -428,6 +540,43 @@
             renderCategoryProducts(cat);
         }
 
+        function openProductDetail(catalogIndex) {
+            const item = catalog[catalogIndex];
+            if (!item) return;
+
+            hideAll();
+            views[5].style.display = 'block';
+
+            const backBtn = document.getElementById('detail-back-btn');
+            backBtn.innerText = `← Back to ${item.category}`;
+            backBtn.onclick = () => openCategory(item.category);
+
+            const description = item.desc || `Handcrafted with care by ravynco.in. Each ${item.name} is individually assembled for a distinct, heirloom-inspired finish.`;
+            const safeName = item.name.replace(/'/g, "\\'");
+
+            document.getElementById('productDetailContent').innerHTML = `
+                <div class="detail-img-frame">
+                    <img src="${item.img}" alt="${item.name}">
+                </div>
+                <div class="detail-info-panel">
+                    <div class="detail-category-tag">${item.category}</div>
+                    <h2 class="detail-title">${item.name}</h2>
+                    <div class="detail-price">₹${item.price.toLocaleString('en-IN')}</div>
+                    <hr class="detail-divider">
+                    <p class="detail-description">${description}</p>
+                    <ul class="detail-notes">
+                        <li>Handcrafted in small batches</li>
+                        <li>Keep dry & store in a cool pouch when not worn</li>
+                        <li>Secure checkout & tracked shipping</li>
+                    </ul>
+                    <div class="detail-actions">
+                        <button class="btn btn-gold" onclick="triggerBuyNow('${safeName}', ${item.price})">Buy Now</button>
+                        <button class="btn btn-outline" onclick="addToCart('${safeName}', ${item.price})">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        }
+
         function openCustoms() { hideAll(); views[4].style.display = 'block'; }
         function goToPayment() { hideAll(); views[3].style.display = 'block'; }
         function toggleCart(openState) { 
@@ -437,26 +586,31 @@
 
         function renderCategoryProducts(categoryName) {
             const container = document.getElementById('productGridContainer');
-            const items = catalog.filter(item => item.category.toLowerCase() === categoryName.toLowerCase());
+            const items = catalog
+                .map((item, idx) => ({ ...item, originalIndex: idx }))
+                .filter(item => item.category.toLowerCase() === categoryName.toLowerCase());
 
             if (items.length === 0) {
                 container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--gold); padding: 3rem 0;">No items found in this section yet.</p>`;
                 return;
             }
 
-            container.innerHTML = items.map(item => `
-                <div class="product-card">
-                    <div class="product-img"><img src="${item.img}" alt="${item.name}"></div>
-                    <div class="product-info">
-                        <h3 class="product-name">${item.name}</h3>
-                        <div class="product-price">₹${item.price.toLocaleString('en-IN')}</div>
-                        <div class="action-frame">
-                            <button class="btn btn-gold" onclick="triggerBuyNow('${item.name.replace(/'/g, "\\'")}', ${item.price})">Buy Now</button>
-                            <button class="btn btn-outline" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})">Add to Cart</button>
+            container.innerHTML = items.map(item => {
+                const safeName = item.name.replace(/'/g, "\\'");
+                return `
+                    <div class="product-card" onclick="openProductDetail(${item.originalIndex})">
+                        <div class="product-img"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">${item.name}</h3>
+                            <div class="product-price">₹${item.price.toLocaleString('en-IN')}</div>
+                            <div class="action-frame">
+                                <button class="btn btn-gold" onclick="event.stopPropagation(); triggerBuyNow('${safeName}', ${item.price})">Buy Now</button>
+                                <button class="btn btn-outline" onclick="event.stopPropagation(); addToCart('${safeName}', ${item.price})">Add to Cart</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function addToCart(name, price) {
