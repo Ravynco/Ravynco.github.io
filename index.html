@@ -191,9 +191,30 @@
             width: 100%; 
             max-width: 720px; 
             border-radius: 30px; 
-            padding: 1.5rem 4rem; 
-            height: 70px; 
+            padding: 1.25rem 2rem; 
+            min-height: 70px;
+            height: auto; 
             aspect-ratio: auto;
+            background-color: var(--dark-maroon);
+            border: 1px solid rgba(249, 246, 240, 0.25);
+        }
+        .customs-box span {
+            position: static;
+            background: transparent;
+            color: var(--off-white);
+            font-size: 1.5rem;
+        }
+        .customs-box:hover {
+            background-color: var(--bg-maroon);
+            border-color: rgba(249, 246, 240, 0.5);
+        }
+        .customs-box:hover span {
+            background: transparent;
+            color: var(--off-white);
+        }
+        @media (max-width: 480px) {
+            .customs-box { width: 100%; padding: 1rem 1.25rem; }
+            .customs-box span { font-size: 1.2rem; }
         }
 
         /* --- PAGES LAYOUT --- */
@@ -472,7 +493,7 @@
                 <div class="bubble" onclick="openCategory('Bookmarks')" style="background-image: url('./Bookmark.jpeg');"><span>Bookmarks</span></div>
                 <div class="bubble" onclick="openCategory('Bracelets')" style="background-image: url('./Bracelet.jpeg');"><span>Bracelets</span></div>
                 <div class="bubble customs-box" onclick="openCustoms()">
-                    <span style="color: var(--gold);">Customs Order Box</span>
+                    <span>I want to place a custom order</span>
                 </div>
             </div>
         </section>
