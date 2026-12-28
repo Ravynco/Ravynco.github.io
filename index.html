@@ -269,4 +269,229 @@
                 <div class="bubble" onclick="openCategory('Earrings')" style="background-image: url('./Earring.jpeg');"><span>Earrings</span></div>
                 <div class="bubble" onclick="openCategory('Phone Charms')" style="background-image: url('./Charms.jpeg');"><span>Phone Charms</span></div>
                 <div class="bubble" onclick="openCategory('Hair Sticks')" style="background-image: url('./Hairstick.jpeg');"><span>Hair Sticks</span></div>
-                <div class="bubble" onclick="openCategory
+                <div class="bubble" onclick="openCategory('Bookmarks')" style="background-image: url('./Bookmark.jpeg');"><span>Bookmarks</span></div>
+                <div class="bubble" onclick="openCategory('Bracelets')" style="background-image: url('./Bracelet.jpeg');"><span>Bracelets</span></div>
+                <div class="bubble customs-box" onclick="openCustoms()">
+                    <span style="color: var(--gold);">Customs Order Box</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRODUCTS BROWSE VIEW -->
+    <div id="category-view" class="page-view">
+        <div class="page-header">
+            <button class="back-btn" onclick="goHome()">← Back to Categories</button>
+            <h2 class="page-title" id="dynamic-category-title">Category</h2>
+        </div>
+        
+        <!-- All products render dynamically inside here -->
+        <div class="product-grid" id="productGridContainer"></div>
+    </div>
+
+    <!-- SECURE ORDER ADDRESS ENTRY -->
+    <div id="checkout-view" class="page-view">
+        <div class="page-header">
+            <h2 class="page-title">Secure Checkout</h2>
+            <p style="color: var(--gold); margin-top: 0.5rem;" id="checkout-items-summary"></p>
+        </div>
+        <div class="secure-form-frame">
+            <iframe id="orderFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSfD5l6e_YOUR_FORM_ID_HERE/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">Loading secure checkout database...</iframe>
+        </div>
+        <div style="text-align:center; margin-top: 2rem;">
+            <button class="btn btn-gold" style="max-width:300px;" onclick="goToPayment()">Click After Submitting Address</button>
+        </div>
+    </div>
+
+    <!-- SECURE PRIVACY PAYMENT FRAME -->
+    <div id="qr-view" class="page-view">
+        <div class="page-header"><h2 class="page-title">Final Step: Payment</h2></div>
+        <div class="qr-container">
+            <p>Scan to pay via any UPI application.</p>
+            <div class="qr-box"><img src="my-qr-code.jpg" alt="Payment QR"></div>
+            <button class="btn btn-gold" onclick="clearCartAndFinish()">Finish Order</button>
+        </div>
+    </div>
+
+    <!-- PRIVATE SECURE CUSTOMS REQUEST DATABASE -->
+    <div id="customs-view" class="page-view">
+        <div class="page-header">
+            <button class="back-btn" onclick="goHome()">← Back Home</button>
+            <h2 class="page-title">Custom Request</h2>
+        </div>
+        <div class="secure-form-frame">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfD5l6e_YOUR_CUSTOM_FORM_ID_HERE/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">Loading form...</iframe>
+        </div>
+    </div>
+
+    <footer>© 2026 ravynco.in | All Rights Reserved</footer>
+
+    <script>
+        // MASTER INVENTORY CATALOG
+        // Replace placeholder names, prices, and img filenames with your exact uploaded files.
+        const catalog = [
+            // --- NECKLACES ---
+            { category: "Necklaces", name: "Chimmalis Pendant", price: 1200, img: "Chimmalis pendant.jpeg" },
+            { category: "Necklaces", name: "Orlaith", price: 1200, img: "Orlaith.jpeg" },
+            { category: "Necklaces", name: "Trixy (Custom)", price: 1200, img: "Trixy (custom).jpeg" },
+            { category: "Necklaces", name: "Flexa", price: 1200, img: "Flexa.jpeg" },
+            { category: "Necklaces", name: "Acantha (New Launch)", price: 1200, img: "Acantha (NEW LAUNCH).jpeg" },
+            { category: "Necklaces", name: "Carmine Blood Necklace", price: 1200, img: "Carmine blood necklace.jpeg" },
+            { category: "Necklaces", name: "B&W Coquette", price: 1200, img: "B&W coquette.jpeg" },
+            { category: "Necklaces", name: "Blue Azura Necklace", price: 1200, img: "Blue azura necklace.jpeg" },
+            { category: "Necklaces", name: "Jumana (Custom)", price: 1200, img: "Jumana (custom).jpeg" },
+            { category: "Necklaces", name: "Livia", price: 1200, img: "Livia.jpeg" },
+            { category: "Necklaces", name: "Nilou", price: 1200, img: "Nilou.jpeg" },
+
+            // --- EARRINGS ---
+            { category: "Earrings", name: "Astral Drop Earrings", price: 850, img: "Earring 1.jpeg" },
+            { category: "Earrings", name: "Midnight Pearl Studs", price: 750, img: "Earring 2.jpeg" },
+            { category: "Earrings", name: "Tempest Wire Dangles", price: 950, img: "Earring 3.jpeg" },
+
+            // --- RINGS ---
+            { category: "Rings", name: "Ring 1 Name", price: 650, img: "Ring 1.jpeg" },
+            { category: "Rings", name: "Ring 2 Name", price: 700, img: "Ring 2.jpeg" },
+            { category: "Rings", name: "Ring 3 Name", price: 750, img: "Ring 3.jpeg" },
+
+            // --- PHONE CHARMS ---
+            { category: "Phone Charms", name: "Phone Charm 1 Name", price: 350, img: "Charm 1.jpeg" },
+            { category: "Phone Charms", name: "Phone Charm 2 Name", price: 400, img: "Charm 2.jpeg" },
+            { category: "Phone Charms", name: "Phone Charm 3 Name", price: 450, img: "Charm 3.jpeg" },
+
+            // --- BOOKMARKS ---
+            { category: "Bookmarks", name: "Quiet Storm Bookmark", price: 450, img: "Bookmark 1.jpeg" },
+            { category: "Bookmarks", name: "Celestial Chain Bookmark", price: 500, img: "Bookmark 2.jpeg" },
+            { category: "Bookmarks", name: "Vintage Filigree Bookmark", price: 450, img: "Bookmark 3.jpeg" },
+
+            // --- HAIR STICKS ---
+            { category: "Hair Sticks", name: "Hair Stick 1 Name", price: 550, img: "Hairstick 1.jpeg" },
+            { category: "Hair Sticks", name: "Hair Stick 2 Name", price: 600, img: "Hairstick 2.jpeg" },
+            { category: "Hair Sticks", name: "Hair Stick 3 Name", price: 650, img: "Hairstick 3.jpeg" },
+
+            // --- BRACELETS ---
+            { category: "Bracelets", name: "Woven Starlight Cuff", price: 1100, img: "Bracelet 1.jpeg" },
+            { category: "Bracelets", name: "Solitary Link Bracelet", price: 950, img: "Bracelet 2.jpeg" },
+            { category: "Bracelets", name: "Obsidian Charm Bracelet", price: 1200, img: "Bracelet 3.jpeg" }
+        ];
+
+        let cartArray = [];
+        const views = [
+            document.getElementById('home-view'),
+            document.getElementById('category-view'),
+            document.getElementById('checkout-view'),
+            document.getElementById('qr-view'),
+            document.getElementById('customs-view')
+        ];
+        const drawer = document.getElementById('cartDrawer');
+
+        function hideAll() { 
+            views.forEach(v => v.style.display = 'none'); 
+            toggleCart(false); 
+            window.scrollTo(0, 0); 
+        }
+
+        function goHome() { 
+            hideAll(); 
+            views[0].style.display = 'block'; 
+        }
+
+        function openCategory(cat) { 
+            hideAll(); 
+            views[1].style.display = 'block'; 
+            document.getElementById('dynamic-category-title').innerText = cat; 
+            renderCategoryProducts(cat);
+        }
+
+        function openCustoms() { hideAll(); views[4].style.display = 'block'; }
+        function goToPayment() { hideAll(); views[3].style.display = 'block'; }
+        function toggleCart(openState) { 
+            if (openState) drawer.classList.add('open'); 
+            else drawer.classList.remove('open'); 
+        }
+
+        function renderCategoryProducts(categoryName) {
+            const container = document.getElementById('productGridContainer');
+            const items = catalog.filter(item => item.category.toLowerCase() === categoryName.toLowerCase());
+
+            if (items.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--gold); padding: 3rem 0;">No items found in this section yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="product-card">
+                    <div class="product-img"><img src="${item.img}" alt="${item.name}"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">${item.name}</h3>
+                        <div class="product-price">₹${item.price.toLocaleString('en-IN')}</div>
+                        <div class="action-frame">
+                            <button class="btn btn-gold" onclick="triggerBuyNow('${item.name.replace(/'/g, "\\'")}', ${item.price})">Buy Now</button>
+                            <button class="btn btn-outline" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(name, price) {
+            cartArray.push({ name: name, price: price });
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function triggerBuyNow(name, price) {
+            document.getElementById('checkout-items-summary').innerText = `Buying: ${name} (₹${price.toLocaleString('en-IN')})`;
+            hideAll();
+            views[2].style.display = 'block';
+        }
+
+        function removeCartItem(index) {
+            cartArray.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('nav-cart-count');
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotalAmount');
+            
+            countEl.innerText = cartArray.length;
+            container.innerHTML = "";
+            let currentSum = 0;
+            
+            if (cartArray.length === 0) {
+                container.innerHTML = `<p style="text-align:center; opacity:0.5; margin-top:2rem;">Your cart is empty.</p>`;
+            } else {
+                cartArray.forEach((item, index) => {
+                    currentSum += item.price;
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <h4 style="font-family:var(--font-display);">${item.name}</h4>
+                                <span style="color:var(--gold)">₹${item.price.toLocaleString('en-IN')}</span>
+                            </div>
+                            <button class="remove-item" onclick="removeCartItem(${index})">Remove</button>
+                        </div>
+                    `;
+                });
+            }
+            totalEl.innerText = "₹" + currentSum.toLocaleString('en-IN');
+        }
+
+        function openCartCheckout() {
+            if (cartArray.length === 0) { alert("Your cart is empty!"); return; }
+            let summaryNames = cartArray.map(i => i.name).join(", ");
+            let totalCost = cartArray.reduce((acc, current) => acc + current.price, 0);
+            document.getElementById('checkout-items-summary').innerText = `Cart Selection: ${summaryNames} (Total: ₹${totalCost.toLocaleString('en-IN')})`;
+            hideAll();
+            views[2].style.display = 'block';
+        }
+
+        function clearCartAndFinish() { 
+            cartArray = []; 
+            updateCartUI(); 
+            goHome(); 
+        }
+    </script>
+</body>
+</html>
